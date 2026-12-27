@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070d14"><title>Órbita Cero: Última Señal</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="#game"><span class="brand-icon">OC</span><span><b>ÓRBITA CERO</b><small>ÚLTIMA SEÑAL</small></span></a><div class="top-meta"><span class="signal"><i></i> SEÑAL ACTIVA</span><button id="soundToggle" class="sound-toggle" type="button" aria-label="Activar o silenciar sonido">SONIDO: SÍ</button></div></header>
+    <section class="game-layout" id="game">
+      <div class="game-column">
+        <div class="screen-frame"><canvas id="gameCanvas" width="1280" height="720" aria-label="Juego arcade Órbita Cero"></canvas>
+          <section id="menuOverlay" class="overlay menu-overlay"><div class="eyebrow">MATE1133 · CÁLCULO BÁSICO</div><h1>ÓRBITA <span>CERO</span></h1><p class="subtitle">ÚLTIMA SEÑAL</p><p class="story">Año 2187. La estación Faro-9 emite una señal que nadie programó.<br>Pilotea la exploradora KESTREL, cruza tres oleadas y silencia<br class="desktop-only"> la fuente antes de que el sector orbital se cierre.</p><div class="weapon-intro"><span><i class="dot basic"></i>[1] Básica <b>1 daño</b></span><span><i class="dot parabola"></i>[2] Parabólica <b>10 daño</b></span><span><i class="dot ellipse"></i>[3] Elíptica <b>20 daño</b></span></div><button id="startButton" class="start-button">INICIAR MISIÓN <span>↗</span></button><p class="hint">ENTER PARA INICIAR · FLECHAS PARA MOVER · ESPACIO PARA DISPARAR</p></section>
+          <section id="pauseOverlay" class="overlay state-overlay hidden"><div class="eyebrow">SISTEMA EN ESPERA</div><h2>PAUSA</h2><p>P para continuar</p><button id="resumeButton" class="start-button">CONTINUAR</button><button id="menuButton" class="text-button">VOLVER AL MENÚ</button></section>
+          <section id="endOverlay" class="overlay state-overlay hidden"><div id="endEyebrow" class="eyebrow">TRANSMISIÓN FINALIZADA</div><h2 id="endTitle">CONTACTO PERDIDO</h2><p id="endSubtitle"></p><div class="end-stats"><span>PUNTOS <b id="finalScore">000000</b></span><span>TIEMPO <b id="finalTime">00:00</b></span></div><button id="restartButton" class="start-button">REINTENTAR <span>↻</span></button><button id="endMenuButton" class="text-button">VOLVER AL MENÚ</button></section>
+        </div>
+        <div class="mobile-controls" aria-label="Controles táctiles">
+          <div class="dpad"><button data-hold="up" aria-label="Mover arriba">↑</button><div><button data-hold="left" aria-label="Mover a la izquierda">←</button><button data-hold="down" aria-label="Mover abajo">↓</button><button data-hold="right" aria-label="Mover a la derecha">→</button></div></div>
+          <div class="touch-actions"><button data-hold="fire" class="fire-button">DISPARAR</button><div><button data-weapon="parabolic">ARMA 2</button><button data-weapon="ellipse">ARMA 3</button></div></div>
+        </div>
+      </div>
+      <aside class="sidebar"><div class="side-block"><div class="side-heading">PILOTO</div><div class="pilot"><span class="pilot-mark">K</span><div><b>KESTREL</b><small>NAVE EXPLORADORA</small></div><span class="pilot-status">●</span></div></div><div class="side-block"><div class="side-heading">CONTROLES</div><div class="control-row"><span>Movimiento</span><kbd>↑ ↓ ← →</kbd></div><div class="control-row"><span>Disparar</span><kbd>ESPACIO</kbd></div><div class="control-row"><span>Pausa</span><kbd>P</kbd></div><div class="control-row"><span>Menú</span><kbd>ESC</kbd></div><div class="control-row"><span>Sonido</span><kbd>M</kbd></div></div><div class="side-block weapon-block"><div class="side-heading">SISTEMAS DE ARMAS</div><button class="weapon-card active" data-weapon="basic"><span class="weapon-key">1</span><span><b>Básica</b><small>Rayo lineal · 1 daño</small></span><i class="weapon-indicator"></i></button><button class="weapon-card" data-weapon="parabolic"><span class="weapon-key amber">2</span><span><b>Parabólica</b><small>Trayectoria parabólica · 10 daño</small></span><i class="weapon-indicator"></i></button><button class="weapon-card" data-weapon="ellipse"><span class="weapon-key violet">3</span><span><b>Elíptica</b><small>Órbita elíptica · 20 daño</small></span><i class="weapon-indicator"></i></button><div class="weapon-note">Las armas 2 y 3 necesitan recarga.</div></div><div class="side-footer"><i></i> PROTOTIPO ACADÉMICO · MATE1133</div></aside>
+    </section>
+    <footer class="footer"><span>ÓRBITA CERO: ÚLTIMA SEÑAL</span><span>Integrada de Desempeño N.º 1 · Cálculo Básico</span></footer>
+  </main><script src="js/config.js"></script><script src="js/math.js"></script><script src="js/game.js"></script><script src="js/controls.js"></script>
+</body></html>
