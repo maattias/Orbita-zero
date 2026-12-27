@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const {width:W,height:H,top:TOP,bottom:BOTTOM,maxIntegrity:MAX_HP,colors:C,enemies:E,weapons,waves}=window.OrbitConfig;
+  const $=selector=>document.querySelector(selector);
   const canvas=document.querySelector('#gameCanvas'),ctx=canvas.getContext('2d');
   const menu=$('#menuOverlay'),pauseOverlay=$('#pauseOverlay'),endOverlay=$('#endOverlay');
   const down=new Set(), stars=Array.from({length:145},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*3+1,v:14+Math.random()*62}));
@@ -47,6 +48,17 @@
   function cross(x,y,c){line(x-5,y,x+5,y,c);line(x,y-5,x,y+5,c)}
   function drawHud(){drawFrame()}
   function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;update(dt);render();requestAnimationFrame(loop)}
+  function reset(){player={x:W/2,y:BOTTOM-60,face:1,hp:MAX_HP,inv:0,weapon:'basic',cool:{parabolic:0,ellipse:0}};shots=[];enemyShots=[];enemies=[];particles=[];score=0;wave=0;queue=waves[0].queue.map(x=>x.slice());waveClock=0;shotClock=0;elapsed=0;finish=null;finishTimer=0;warning=2.6;shake=0;down.clear();markWeapon()}
+  function markWeapon(){document.querySelectorAll('.weapon-card').forEach(c=>c.classList.toggle('active',c.dataset.weapon===player.weapon))}
+  function hideOverlays(){[menu,pauseOverlay,endOverlay].forEach(o=>o.classList.add('hidden'))}
+  function start(){if(mode==='playing'||mode==='paused')return;document.activeElement?.blur();reset();hideOverlays();mode='playing';audioBeep(520,.2)}
+  function pause(){if(mode!=='playing')return;mode='paused';down.clear();pauseOverlay.classList.remove('hidden')}
+  function resume(){if(mode!=='paused')return;document.activeElement?.blur();mode='playing';pauseOverlay.classList.add('hidden')}
+  function goMenu(){reset();hideOverlays();menu.classList.remove('hidden');mode='menu'}
+  function setWeapon(w){if(!player||!weapons[w])return;player.weapon=w;markWeapon();if(mode==='playing'&&w!=='basic'&&matchMedia('(pointer: coarse)').matches)fire()}
+  function setSound(){sound=!sound;$('#soundToggle').textContent=sound?'SONIDO: SÍ':'SONIDO: NO'}
+  function audioBeep(freq,dur=.1,type='square',vol=.04){if(!sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur)}catch(e){}}
+  function fire(){const type=player.weapon;if(type!=='basic'){if(player.cool[type]>0)return;player.cool[type]=weapons[type].cool}const x=player.x,y=player.y-20;shots.push({type,x0:x,y0:y,x,y,t:0,face:player.face,r:type==='basic'?4:type==='parabolic'?8:11,tail:[],hit:new Set(),dead:false});audioBeep(type==='basic'?700:type==='parabolic'?420:560,type==='basic'?.04:.18,'square',type==='basic'?.012:.04)}
   window.OrbitGame={start,pause,resume,goMenu,setWeapon,setSound,setInput(key,active){if(active)down.add(key);else down.delete(key);}};
   reset();mode='menu';menu.classList.remove('hidden');requestAnimationFrame(loop);
 })();
